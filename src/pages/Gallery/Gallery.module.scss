@@ -1,11 +1,12 @@
 .gallery {
   margin: 0;
   padding: 0;
-  position: absolute;
+  position: relative;
   min-height: 100vh;
-  min-width: 100vw;
+  width: 100%;
   font-family: "Jost", "sans-serif";
-  background: linear-gradient(
+  background:
+    linear-gradient(
       (to top),
       rgba(41, 126, 196, 0.6),
       rgba(39, 79, 112, 0.5),
@@ -19,7 +20,7 @@
   color: #ffffff;
 
   .gallery_head {
-    margin-top: 8rem;
+    margin-top: 2rem;
     font-size: 5rem;
     text-shadow: 4px 2px 1px #000;
 
