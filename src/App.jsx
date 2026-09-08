@@ -1,8 +1,7 @@
 import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import * as pages from "./pages/index";
-import { Navbar } from "./components";
-import { Footer } from "./components";
+import { Navbar, Footer, Faqs } from "./components";
 import ScrollToTop from "./components/Scrolltotop";
 
 // import { createBrowserRouter } from 'react-router-dom';
@@ -21,7 +20,7 @@ function App() {
           <Route path="/events/mockmun" element={<pages.Mockmun />} />
           <Route path="/events/annual" element={<pages.Annual />} />
           <Route path="/contact" element={<pages.Contact />} />
-          <Route path="/faqs" element={<pages.FaqSection />} />
+          <Route path="/faqs" element={<Faqs />} />
           <Route path="/about" element={<pages.About />} />
           <Route path="/error" element={<pages.Error />} />
           <Route path="/achievement" element={<pages.Achievement />} />
