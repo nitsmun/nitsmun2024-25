@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import { Navbar, Footer } from "../../components/index.js";
 import styles from "./Team.module.scss";
 import {
   Secretariat,
@@ -19,8 +18,6 @@ const Team = () => {
 
   return (
     <div className={styles.parent}>
-      <Navbar />
-
       <div>
         <div>
           <div>
@@ -194,7 +191,6 @@ const Team = () => {
           </div>
         </div>
       </div>
-      <Footer />
     </div>
   );
 };
