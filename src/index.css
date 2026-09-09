@@ -19,6 +19,19 @@
   box-sizing: border-box;
 }
 
+/* Every carousel on the site is themed from here, rather than each component
+   restyling its own arrows and bullets.
+   Doubled selector on purpose: swiper/css declares these on :root too, and it
+   is imported from route chunks that load after this file, so a plain :root
+   here would lose on source order. */
+:root:root {
+  --swiper-theme-color: #297ec4;
+  --swiper-navigation-size: 1.75rem;
+  --swiper-pagination-bullet-size: 8px;
+  --swiper-pagination-bullet-inactive-color: #ffffff;
+  --swiper-pagination-bullet-inactive-opacity: 0.35;
+}
+
 body {
   margin: 0;
   padding: 0;

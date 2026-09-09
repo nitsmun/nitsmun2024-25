@@ -1,50 +1,112 @@
 .main_container {
+  width: 100%;
+  padding: 4rem 1.5rem 5rem;
   color: #ffffff;
+  font-family: "Jost", "sans-serif";
+  text-align: center;
 
-  .head {
-    font-size: 3rem;
-    font-weight: bold;
+  // Revealed on scroll by useScrollReveal.
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
 
-    @media screen and (min-width: 300px) {
-      font-size: 2rem;
-    }
-
-    @media screen and (min-width: 705px) {
-      font-size: 4rem;
-    }
+  &.revealed {
+    opacity: 1;
+    transform: none;
   }
+}
 
-  .swiperCont {
-    padding: 2rem;
-    width: 70%;
-    @media screen and (min-width: 700px) {
-      width: 50%;
-    }
-    .testimonial {
-      min-height: 20rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      width: 100%;
-      box-shadow: 16.22px -16.22px 16.22px #03002a;
-      background-color: #ffffff69;
-      backdrop-filter: blur(32.43950653076172px);
-      border: 0 solid transparent;
-      border-radius: 3rem;
-      .photo {
-        height: 5rem;
-        width: 5rem;
-        border: 0 solid transparent;
-        border-radius: 5rem;
-        object-fit: cover;
-      }
-      .upperBox {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-direction: column;
-      }
-    }
+.head {
+  // Was 4rem with no padding, which pushed the heading off the left edge.
+  margin: 0;
+  font-size: clamp(1.6rem, 5vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.rule {
+  display: block;
+  width: 3.5rem;
+  height: 3px;
+  margin: 0.9rem auto 2.5rem;
+  border-radius: 3px;
+  background-color: var(--blue);
+}
+
+.swiperCont {
+  width: 100%;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0.5rem 0 3rem;
+}
+
+.testimonial {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  min-height: 20rem;
+  margin: 0;
+  padding: 2.5rem 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  // Was #ffffff69 - a white card that left the white text unreadable.
+  background-color: rgba(2, 22, 46, 0.62);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+
+  @media screen and (max-width: 560px) {
+    padding: 2rem 1.25rem;
   }
+}
+
+.quoteMark {
+  font-size: 3.5rem;
+  line-height: 0.5;
+  color: var(--blue);
+  opacity: 0.75;
+}
+
+.textarea1 {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  margin: 0;
+
+  p {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.7;
+    opacity: 0.9;
+  }
+}
+
+.upperbox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.photo {
+  height: 4rem;
+  width: 4rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(41, 126, 196, 0.6);
+}
+
+.personCont {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.designation {
+  font-size: 0.85rem;
+  font-weight: 300;
+  opacity: 0.6;
 }

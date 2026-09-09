@@ -7,6 +7,8 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar/Navbar";
 import Footer from "./components/Footer/Footer";
 import Loader from "./components/Loader/Loader";
+import ScrollProgress from "./components/ScrollProgress/ScrollProgress";
+import BackToTop from "./components/BackToTop/BackToTop";
 import ScrollToTop from "./components/Scrolltotop";
 
 // Routes are code split so a visitor only downloads the page they asked for.
@@ -37,6 +39,7 @@ function App() {
       <BrowserRouter>
         <ScrollToTop />
         <Navbar />
+        <ScrollProgress />
         <main className="pageShell">
           <Suspense fallback={<Loader />}>
             <Routes>
@@ -62,6 +65,7 @@ function App() {
           </Suspense>
         </main>
         <Footer />
+        <BackToTop />
       </BrowserRouter>
     </>
   );

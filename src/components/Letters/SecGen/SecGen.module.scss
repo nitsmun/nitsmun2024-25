@@ -60,7 +60,9 @@
   background-position: center;
   background-size: cover;
   background-blend-mode: darken;
-  background-color: #00064e4a;
+  // Was #00064e4a: an indigo at 29% alpha, which left white text on a
+  // near-white paper texture. Site navy at high alpha fixes the contrast.
+  background-color: #02162ee0;
 
   .heading {
     text-align: center;
