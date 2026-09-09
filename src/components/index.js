@@ -7,6 +7,7 @@ import Footer from "./Footer/Footer";
 import Faqs from "./Faqs/FaqSection";
 import Achievements from "./Achievements/Achievements";
 import Vision from "./Vision/Vision";
+import Loader from "./Loader/Loader";
 export {
   Navbar,
   Testimonials,
@@ -17,4 +18,5 @@ export {
   Faqs,
   Achievements,
   Vision,
+  Loader,
 };

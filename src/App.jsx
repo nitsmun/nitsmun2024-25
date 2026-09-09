@@ -1,10 +1,33 @@
+import { lazy, Suspense } from "react";
 import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import * as pages from "./pages/index";
-import { Navbar, Footer, Faqs } from "./components";
+// Navbar, Footer and Loader are part of every page, so they stay in the entry
+// chunk. They are imported directly rather than through ./components so the
+// barrel does not pull the rest of the components into it.
+import Navbar from "./components/Navbar/Navbar";
+import Footer from "./components/Footer/Footer";
+import Loader from "./components/Loader/Loader";
 import ScrollToTop from "./components/Scrolltotop";
 
-// import { createBrowserRouter } from 'react-router-dom';
+// Routes are code split so a visitor only downloads the page they asked for.
+const Home = lazy(() => import("./pages/Home/Home"));
+const Team = lazy(() => import("./pages/Team/Team"));
+const Events = lazy(() => import("./pages/Events/Events"));
+const Youth = lazy(() => import("./pages/Youth/Youth"));
+const Mockmun = lazy(() => import("./pages/Mockmun/Mockmun"));
+const Annual = lazy(() => import("./pages/Annual/First"));
+const Contact = lazy(() => import("./pages/Contact/Contact"));
+const Faqs = lazy(() => import("./components/Faqs/FaqSection"));
+const About = lazy(() => import("./pages/About/About"));
+const Error = lazy(() => import("./pages/Error/Error"));
+const Achievement = lazy(() => import("./pages/Achievement/Achievement"));
+const Register = lazy(() => import("./pages/Register/Register"));
+const Gallery = lazy(() => import("./pages/Gallery/Gallery"));
+const Blog = lazy(() => import("./pages/Blog/Blog"));
+const ApplicationSuccessfull = lazy(
+  () => import("./pages/Register/ApplicationSuccessfull"),
+);
+const AdminPanel = lazy(() => import("./pages/Admin/Admin"));
 
 function App() {
   return (
@@ -13,27 +36,26 @@ function App() {
         <ScrollToTop />
         <Navbar />
         <main className="pageShell">
-          <Routes>
-            <Route path="/" element={<pages.Home />} />
-            <Route path="/team" element={<pages.Team />} />
-            <Route path="/events" element={<pages.Events />} />
-            <Route path="/events/youth" element={<pages.Youth />} />
-            <Route path="/events/mockmun" element={<pages.Mockmun />} />
-            <Route path="/events/annual" element={<pages.Annual />} />
-            <Route path="/contact" element={<pages.Contact />} />
-            <Route path="/faqs" element={<Faqs />} />
-            <Route path="/about" element={<pages.About />} />
-            <Route path="/error" element={<pages.Error />} />
-            <Route path="/achievement" element={<pages.Achievement />} />
-            <Route path="/register" element={<pages.Register />} />
-            <Route path="/gallery" element={<pages.Gallery />} />
-            <Route path="/blog" element={<pages.Blog />} />
-            <Route
-              path="/successfull"
-              element={<pages.ApplicationSuccessfull />}
-            />
-            <Route path="/admin" element={<pages.AdminPanel />} />
-          </Routes>
+          <Suspense fallback={<Loader />}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/team" element={<Team />} />
+              <Route path="/events" element={<Events />} />
+              <Route path="/events/youth" element={<Youth />} />
+              <Route path="/events/mockmun" element={<Mockmun />} />
+              <Route path="/events/annual" element={<Annual />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/faqs" element={<Faqs />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/error" element={<Error />} />
+              <Route path="/achievement" element={<Achievement />} />
+              <Route path="/register" element={<Register />} />
+              <Route path="/gallery" element={<Gallery />} />
+              <Route path="/blog" element={<Blog />} />
+              <Route path="/successfull" element={<ApplicationSuccessfull />} />
+              <Route path="/admin" element={<AdminPanel />} />
+            </Routes>
+          </Suspense>
         </main>
         <Footer />
       </BrowserRouter>
