@@ -28,6 +28,8 @@ const ApplicationSuccessfull = lazy(
   () => import("./pages/Register/ApplicationSuccessfull"),
 );
 const AdminPanel = lazy(() => import("./pages/Admin/Admin"));
+const Login = lazy(() => import("./pages/Auth/Login"));
+const Signup = lazy(() => import("./pages/Auth/Signup"));
 
 function App() {
   return (
@@ -54,6 +56,8 @@ function App() {
               <Route path="/blog" element={<Blog />} />
               <Route path="/successfull" element={<ApplicationSuccessfull />} />
               <Route path="/admin" element={<AdminPanel />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/signup" element={<Signup />} />
             </Routes>
           </Suspense>
         </main>

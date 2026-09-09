@@ -1,43 +1,18 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import styles from "./Hero.module.scss";
-import { auth, provider } from "../../config";
-import { signInWithPopup } from "firebase/auth";
 
 const Hero = () => {
-  // Initialize state directly from localStorage to avoid flicker
-  const [signedin, setSignedin] = useState(!!localStorage.getItem("email"));
-
-  const handleClick = () => {
-    signInWithPopup(auth, provider)
-      .then((data) => {
-        if (data.user && data.user.email) {
-          const userEmail = data.user.email.toLowerCase();
-          localStorage.setItem("email", userEmail);
-          setSignedin(true);
-        }
-      })
-      .catch((err) => console.error("Sign in error:", err));
-  };
-
-  const handleLogout = () => {
-    localStorage.removeItem("email");
-    setSignedin(false);
-  };
-
   const logoUrl =
     "https://res.cloudinary.com/dybbffhed/image/upload/v1720263284/qjwddcaqsaptighoydzx.png";
 
   return (
     <div className={styles.hero}>
       <div className={styles.loginCont}>
-        {!signedin ? (
-          <button onClick={handleClick}>LOGIN</button>
-        ) : (
-          <button onClick={handleLogout}>LOGOUT</button>
-        )}
-        <Link to="/register">
-          <button className={styles.register}>REGISTER</button>
+        <Link to="/login">
+          <button>SIGN IN</button>
+        </Link>
+        <Link to="/signup">
+          <button className={styles.register}>SIGN UP</button>
         </Link>
       </div>
 

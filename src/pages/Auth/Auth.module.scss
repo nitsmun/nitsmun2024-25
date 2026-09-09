@@ -1,0 +1,222 @@
+.auth {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100dvh - var(--nav-h));
+  padding: 3rem 1.5rem;
+  font-family: "Jost", "sans-serif";
+  color: #ffffff;
+  background:
+    linear-gradient(
+      to top,
+      rgba(41, 126, 196, 0.6),
+      rgba(39, 79, 112, 0.5),
+      rgba(12, 53, 105, 0.7),
+      rgba(6, 36, 73, 0.85)
+    ),
+    url("https://res.cloudinary.com/dludtk5vz/image/upload/v1720088739/zuwqfzwyd3vcioexhkvi.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.card {
+  width: 100%;
+  max-width: 27rem;
+  padding: 2.5rem 2.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  background-color: rgba(2, 22, 46, 0.82);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+
+  @media screen and (max-width: 420px) {
+    padding: 2rem 1.35rem;
+  }
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+  text-align: center;
+
+  img {
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+  }
+}
+
+.title {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.subtitle {
+  margin: 0.35rem 0 0;
+  font-size: 0.92rem;
+  font-weight: 300;
+  opacity: 0.7;
+}
+
+/* ---------- form ---------- */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+
+  label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    opacity: 0.85;
+  }
+
+  input {
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+
+    &::placeholder {
+      color: rgba(255, 255, 255, 0.38);
+    }
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.09);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: var(--blue);
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+  }
+}
+
+.submit {
+  margin-top: 0.35rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--blue);
+  border-radius: 8px;
+  background-color: var(--blue);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    background-color: transparent;
+    color: #ffffff;
+  }
+}
+
+/* ---------- divider + google ---------- */
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 1.4rem 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.45;
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.18);
+  }
+}
+
+.google {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 0.78rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #1f1f1f;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    opacity 0.2s ease,
+    transform 0.15s ease;
+
+  i {
+    font-size: 1.05rem;
+    color: #ea4335;
+  }
+
+  &:hover,
+  &:focus-visible {
+    opacity: 0.9;
+  }
+}
+
+/* ---------- notice + switch ---------- */
+
+.notice {
+  margin: 1.1rem 0 0;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid rgba(41, 126, 196, 0.45);
+  border-radius: 8px;
+  background-color: rgba(41, 126, 196, 0.14);
+  font-size: 0.85rem;
+  font-weight: 300;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.switch {
+  margin: 1.5rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 300;
+  text-align: center;
+  opacity: 0.8;
+
+  a {
+    color: var(--blue);
+    font-weight: 500;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+}

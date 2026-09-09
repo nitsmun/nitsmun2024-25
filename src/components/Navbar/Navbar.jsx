@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import styles from "./Navbar.module.scss";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 
 const navItems = [
   { to: "/", label: "Home", end: true },
@@ -15,6 +15,13 @@ const Navbar = () => {
   const [mobileMenu, setMobileMenu] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const navbarRef = useRef(null);
+  const { pathname } = useLocation();
+
+  // The CTA reflects the auth page you are on, and defaults to Sign In.
+  const authLink =
+    pathname === "/signup"
+      ? { to: "/signup", label: "Sign Up" }
+      : { to: "/login", label: "Sign In" };
 
   const toggleMenu = () => {
     if (isMobile) {
@@ -116,8 +123,14 @@ const Navbar = () => {
       </nav>
 
       <div className={styles.actions}>
-        <NavLink to="/register" onClick={closeMenu} className={styles.register}>
-          Register
+        <NavLink
+          to={authLink.to}
+          onClick={closeMenu}
+          className={({ isActive }) =>
+            `${styles.register} ${isActive ? styles.registerActive : ""}`
+          }
+        >
+          {authLink.label}
         </NavLink>
 
         <button

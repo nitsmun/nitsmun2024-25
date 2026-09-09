@@ -18,30 +18,49 @@
     top: 1.5rem;
     right: 5%;
     display: flex;
-    gap: 1.5rem;
+    gap: 1rem;
     z-index: 50;
 
+    // Matches the navbar CTA: --blue outline for the secondary action,
+    // filled for the primary one.
     button {
-      background: transparent;
-      border: 2px solid #795f33;
-      padding: 0.6rem 1.8rem;
-      color: white;
+      padding: 0.6rem 1.5rem;
+      border: 1px solid var(--blue);
+      border-radius: 6px;
+      background-color: transparent;
+      color: #ffffff;
+      font-family: "Jost", "sans-serif";
+      font-size: 0.9rem;
       font-weight: 600;
-      border-radius: 50px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       cursor: pointer;
-      transition: all 0.3s ease;
-      &:hover {
-        background: #795f33;
-        color: black;
+      transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+
+      &:hover,
+      &:focus-visible {
+        background-color: var(--blue);
+        color: #ffffff;
       }
     }
 
     .register {
-      background: #795f33;
-      color: black;
-      &:hover {
-        background: transparent;
-        color: white;
+      background-color: var(--blue);
+
+      &:hover,
+      &:focus-visible {
+        background-color: transparent;
+      }
+    }
+
+    @media screen and (max-width: 560px) {
+      gap: 0.6rem;
+
+      button {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
       }
     }
   }

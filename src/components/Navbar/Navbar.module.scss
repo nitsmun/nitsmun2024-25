@@ -194,6 +194,11 @@
   }
 }
 
+// Shown when you are already on /login or /signup.
+.registerActive {
+  box-shadow: 0 0 0 3px rgba(41, 126, 196, 0.35);
+}
+
 .hamburger {
   display: none;
   padding: 0.25rem 0.4rem;
