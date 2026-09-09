@@ -2,85 +2,130 @@ import styles from "./Footer.module.scss";
 import { Link } from "react-router-dom";
 import React from "react";
 
+const navLinks = [
+  { to: "/", label: "Home" },
+  { to: "/Events", label: "Events" },
+  { to: "/about", label: "About Us" },
+  { to: "/team", label: "Secretariat" },
+  { to: "/gallery", label: "Gallery" },
+  { to: "/blog", label: "Blog" },
+];
+
+const socialLinks = [
+  {
+    href: "https://www.facebook.com/NITSMUN",
+    label: "NITSMUN on Facebook",
+    icon: "fa-brands fa-facebook-f",
+  },
+  {
+    href: "https://www.instagram.com/nitsmun/",
+    label: "NITSMUN on Instagram",
+    icon: "fa-brands fa-instagram",
+  },
+  {
+    href: "https://www.youtube.com/@nitsmun384",
+    label: "NITSMUN on YouTube",
+    icon: "fa-brands fa-youtube",
+  },
+  {
+    href: "https://www.linkedin.com/company/nit-silchar-model-united-nations",
+    label: "NITSMUN on LinkedIn",
+    icon: "fa-brands fa-linkedin-in",
+  },
+];
+
 const Footer = () => {
   return (
-    <div className={styles.footer}>
-      <div className={styles.upper}>
-        <div className={styles.logo}>
-          <img
-            src="https://res.cloudinary.com/dybbffhed/image/upload/v1720419652/mf2h9pxyvxylqialegvn.png"
-            alt=""
-          />
-
-          <p>NITSMUN</p>
-        </div>
-        <div className={styles.socials}>
-          <a href="https://www.facebook.com/NITSMUN">
-            <i className="fa-brands fa-facebook"></i>
-          </a>
-          <a href="https://www.instagram.com/nitsmun/">
-            <i className="fa-brands fa-instagram"></i>
-          </a>
-          <a href="https://www.youtube.com/@nitsmun384">
-            <i className="fa-brands fa-youtube"></i>
-          </a>
-          <a href="https://www.linkedin.com/company/nit-silchar-model-united-nations">
-            <i className="fa-brands fa-linkedin"></i>
-          </a>
-        </div>
-      </div>
-
-      <div className={styles.middle}>
-        <div className={styles.location}>
-          <div>
-            <i className="fa-solid fa-location-dot"></i>
+    <footer className={styles.footer}>
+      <div className={styles.inner}>
+        <div className={styles.brand}>
+          <div className={styles.brandHead}>
+            <img
+              className={styles.brandLogo}
+              src="https://res.cloudinary.com/dybbffhed/image/upload/v1720419652/mf2h9pxyvxylqialegvn.png"
+              alt="NITSMUN logo"
+            />
+            <div className={styles.brandNames}>
+              <p className={styles.brandName}>NITSMUN</p>
+              <p className={styles.brandSub}>Model United Nations</p>
+            </div>
           </div>
-          <p>Nit Silchar</p>
-          <p>Silchar,Assam</p>
+
+          <p className={styles.tagline}>
+            Cultivating global leaders through diplomacy, critical thinking and
+            public speaking at NIT Silchar.
+          </p>
+
+          <div className={styles.socials}>
+            {socialLinks.map((social) => (
+              <a
+                key={social.href}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+              >
+                <i className={social.icon} aria-hidden="true"></i>
+              </a>
+            ))}
+          </div>
         </div>
-        <hr />
-        <div className={styles.phone}>
-          <a href="">
-            <i className="fa-solid fa-phone"></i>
-          </a>
-          <p>+91 9332431234</p>
+
+        <nav className={styles.column} aria-label="Footer">
+          <h2 className={styles.columnTitle}>Explore</h2>
+          <ul className={styles.list}>
+            {navLinks.map((link) => (
+              <li key={link.to}>
+                <Link to={link.to}>{link.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className={styles.column}>
+          <h2 className={styles.columnTitle}>Contact Info</h2>
+          <ul className={styles.list}>
+            <li className={styles.item}>
+              <i className="fa-solid fa-phone" aria-hidden="true"></i>
+              <a href="tel:+919332431234">+91 9332431234</a>
+            </li>
+            <li className={styles.item}>
+              <i className="fa-solid fa-envelope" aria-hidden="true"></i>
+              <span className={styles.stack}>
+                <a href="mailto:nitsmun@nits.ac.in">nitsmun@nits.ac.in</a>
+                <span className={styles.subLabel}>Official Email</span>
+              </span>
+            </li>
+          </ul>
         </div>
-        <hr />
-        <div className={styles.email}>
-          <a href="mailto:nitsmun@nits.ac.in">
-            <i className="fa-solid fa-envelope"></i>
-          </a>
-          <p>nitsmun@nits.ac.in</p>
-        </div>
-        <hr />
-        <div className={styles.nav}>
-          {/* <ul> */}
-          <Link to="/">
-            <li>Home</li>
-          </Link>
-          <Link to="/Events">
-            <li>Events</li>
-          </Link>
-          <Link to="/about">
-            <li>About Us</li>
-          </Link>
-          <Link to="/team">
-            <li>Secretariat</li>
-          </Link>
-          <Link to="/gallery">
-            <li>Gallery</li>
-          </Link>
-          <Link to="/blog">
-            <li>Blog</li>
-          </Link>
-          {/* </ul> */}
+
+        <div className={styles.column}>
+          <h2 className={styles.columnTitle}>Address</h2>
+          <ul className={styles.list}>
+            <li className={styles.item}>
+              <i className="fa-solid fa-location-dot" aria-hidden="true"></i>
+              <span>
+                NIT Silchar
+                <br />
+                Silchar, Assam
+              </span>
+            </li>
+          </ul>
         </div>
       </div>
 
-      <div className={styles.lower}>
-        <p>Copyright © 2024 All Rights Reserved by NITSMUN</p>
+      <div className={styles.bottom}>
+        <p>
+          © {new Date().getFullYear()} NITSMUN. All rights reserved.
+          <span className={styles.divider}>|</span>
+          Built by the{" "}
+          <Link to="/team" className={styles.credit}>
+            NITSMUN Technical Team
+          </Link>
+          .
+        </p>
       </div>
-    </div>
+    </footer>
   );
 };
 
