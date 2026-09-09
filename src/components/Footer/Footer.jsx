@@ -9,6 +9,7 @@ const navLinks = [
   { to: "/team", label: "Secretariat" },
   { to: "/gallery", label: "Gallery" },
   { to: "/blog", label: "Blog" },
+  { to: "/contact", label: "Contact Us" },
 ];
 
 const socialLinks = [

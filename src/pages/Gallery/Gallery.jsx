@@ -1,7 +1,7 @@
 import React from "react";
 import styles from "./Gallery.module.scss";
 import { Swiper, SwiperSlide } from "swiper/react";
-// import 'swiper/css'; // Core Swiper styles (required)
+import "swiper/css"; // Core Swiper styles (required)
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 // No need for swiper/css/effect-coverflow import

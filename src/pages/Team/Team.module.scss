@@ -1,5 +1,11 @@
 .parent {
   // background-color: #ffffff;
+  // flow-root contains the children's margins, so the section headings' margins
+  // no longer collapse out and leave the page background showing through.
+  display: flow-root;
+  padding: 0 1.5rem 4rem;
+  // Restored locally: #root no longer sets text-align: center globally.
+  text-align: center;
   position: relative;
   min-height: 100vh;
   width: 100%;
