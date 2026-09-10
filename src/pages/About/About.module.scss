@@ -8,7 +8,35 @@
   font-family: "Jost", "sans-serif";
 }
 
-// Sits above the decorative layer.
+// Photo layer, sitting between the page gradient and the content. Held at a
+// low opacity so the sections' text keeps its contrast.
+.photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("https://res.cloudinary.com/dludtk5vz/image/upload/c_fill,w_1920,q_auto,f_auto/v1729794257/WhatsApp_Image_2024-10-24_at_23.46.05_ba5f1a3d_msf69j.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.16;
+
+  // Fades out down the page so the lower sections stay clean.
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.65) 45%,
+    rgba(0, 0, 0, 0) 85%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.65) 45%,
+    rgba(0, 0, 0, 0) 85%
+  );
+}
+
+// Sits above the photo and the decorative layer.
 .sections {
   position: relative;
   z-index: 1;

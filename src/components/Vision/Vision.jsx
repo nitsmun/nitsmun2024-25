@@ -12,8 +12,8 @@ const Vision = () => {
       <div className={styles.content}>
         <div className={styles.imagebox}>
           <img
-            src="https://res.cloudinary.com/dludtk5vz/image/upload/v1725286841/buqrjhjb11ilwgnegjgv.png"
-            alt="NITSMUN delegates at a conference"
+            src="https://res.cloudinary.com/dludtk5vz/image/upload/c_fill,w_900,q_auto,f_auto/v1729794261/WhatsApp_Image_2024-10-24_at_23.46.14_1ded024c_sglf5j.jpg"
+            alt="NITSMUN delegates gathered at a conference"
             loading="lazy"
           />
         </div>

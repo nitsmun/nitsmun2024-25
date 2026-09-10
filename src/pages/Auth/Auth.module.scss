@@ -1,26 +1,91 @@
 .auth {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: calc(100dvh - var(--nav-h));
   padding: 3rem 1.5rem;
+  overflow: hidden;
   font-family: "Jost", "sans-serif";
   color: #ffffff;
-  background:
-    linear-gradient(
-      to top,
-      rgba(41, 126, 196, 0.6),
-      rgba(39, 79, 112, 0.5),
-      rgba(12, 53, 105, 0.7),
-      rgba(6, 36, 73, 0.85)
-    ),
-    url("https://res.cloudinary.com/dludtk5vz/image/upload/v1720088739/zuwqfzwyd3vcioexhkvi.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  // The page gradient comes from the .pageBg utility; the artwork below sits
+  // on top of it, in place of the photo every other page uses.
+}
+
+/* ---------- backdrop artwork ---------- */
+
+.art {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 0;
+
+  svg {
+    width: min(120vh, 100%);
+    height: auto;
+    max-width: none;
+    opacity: 0.75;
+  }
+}
+
+.globe {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 1.2;
+  animation: authSpin 90s linear infinite;
+  transform-origin: 300px 300px;
+}
+
+.network {
+  fill: none;
+  stroke: rgba(41, 126, 196, 0.75);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.nodes {
+  fill: #297ec4;
+
+  circle {
+    animation: authPulse 4s ease-in-out infinite;
+
+    &:nth-child(2) {
+      animation-delay: -0.8s;
+    }
+    &:nth-child(3) {
+      animation-delay: -1.6s;
+    }
+    &:nth-child(4) {
+      animation-delay: -2.4s;
+    }
+    &:nth-child(5) {
+      animation-delay: -3.2s;
+    }
+  }
+}
+
+@keyframes authSpin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes authPulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 .card {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 27rem;
   padding: 2.5rem 2.25rem;

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import styles from "./Auth.module.scss";
+import AuthArt from "./AuthArt";
 
 const LOGO =
   "https://res.cloudinary.com/dybbffhed/image/upload/v1720419652/mf2h9pxyvxylqialegvn.png";
@@ -34,7 +35,9 @@ const Login = () => {
   };
 
   return (
-    <div className={styles.auth}>
+    <div className={`pageBg ${styles.auth}`}>
+      <AuthArt />
+
       <div className={styles.card}>
         <div className={styles.brand}>
           <img src={LOGO} alt="NITSMUN logo" />

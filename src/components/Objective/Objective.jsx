@@ -69,8 +69,8 @@ const Objective = () => {
       <div className={styles.right}>
         <div className={styles.objpic}>
           <img
-            src="https://res.cloudinary.com/dprjiwgfo/image/upload/v1724076688/niafmjwi2w9zeub0mdqs.png"
-            alt="NITSMUN delegates in session"
+            src="https://res.cloudinary.com/dludtk5vz/image/upload/c_fill,w_900,q_auto,f_auto/v1729794260/WhatsApp_Image_2024-10-24_at_23.46.10_8e456036_cqhovz.jpg"
+            alt="Delegates seated in committee during a NITSMUN session"
             loading="lazy"
           />
         </div>

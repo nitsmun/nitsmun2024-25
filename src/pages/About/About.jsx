@@ -12,6 +12,9 @@ const About = () => {
 
   return (
     <div className={`pageBg ${styles.about}`}>
+      {/* A committee hall behind the gradient, the way the home page sits on a
+          photo - a different one, so the two pages do not look alike. */}
+      <div className={styles.photo} aria-hidden="true"></div>
       <Decor />
 
       <div className={styles.sections}>
