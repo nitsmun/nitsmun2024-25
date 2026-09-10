@@ -19,6 +19,12 @@ const Hero = () => {
 
   return (
     <div className={styles.hero}>
+      <div className={styles.blobs} aria-hidden="true">
+        <span className={`${styles.blob} ${styles.blobOne}`}></span>
+        <span className={`${styles.blob} ${styles.blobTwo}`}></span>
+        <span className={`${styles.blob} ${styles.blobThree}`}></span>
+      </div>
+
       <Decor />
 
       <div className={styles.loginCont}>

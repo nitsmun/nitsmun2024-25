@@ -8,6 +8,7 @@ import Faqs from "./Faqs/FaqSection";
 import Achievements from "./Achievements/Achievements";
 import Vision from "./Vision/Vision";
 import Loader from "./Loader/Loader";
+import Letters from "./Letters/Letters";
 export {
   Navbar,
   Testimonials,
@@ -19,4 +20,5 @@ export {
   Achievements,
   Vision,
   Loader,
+  Letters,
 };

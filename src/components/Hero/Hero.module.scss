@@ -343,3 +343,109 @@
     translate: -50% 14px;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Drifting blobs behind the hero. Large, heavily blurred radial gradients on
+   slow, offset paths, so the background moves without ever resolving into a
+   shape you can name.
+   --------------------------------------------------------------------------- */
+
+.blobs {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.9;
+  // The hero sits on a dark photo, so plain alpha barely registers. screen
+  // adds light instead, which is what makes the drift actually visible.
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+.blobOne {
+  top: -12%;
+  left: -8%;
+  width: 46vw;
+  height: 46vw;
+  min-width: 22rem;
+  min-height: 22rem;
+  background: radial-gradient(
+    circle,
+    rgba(41, 126, 196, 0.95),
+    rgba(41, 126, 196, 0) 70%
+  );
+  animation: blobDriftA 26s ease-in-out infinite;
+}
+
+.blobTwo {
+  bottom: -18%;
+  right: -10%;
+  width: 52vw;
+  height: 52vw;
+  min-width: 24rem;
+  min-height: 24rem;
+  background: radial-gradient(
+    circle,
+    rgba(86, 74, 196, 0.85),
+    rgba(86, 74, 196, 0) 70%
+  );
+  animation: blobDriftB 34s ease-in-out infinite;
+}
+
+.blobThree {
+  top: 32%;
+  left: 42%;
+  width: 34vw;
+  height: 34vw;
+  min-width: 18rem;
+  min-height: 18rem;
+  background: radial-gradient(
+    circle,
+    rgba(21, 124, 148, 0.8),
+    rgba(21, 124, 148, 0) 70%
+  );
+  animation: blobDriftC 30s ease-in-out infinite;
+}
+
+@keyframes blobDriftA {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(9vw, 6vh) scale(1.12);
+  }
+  66% {
+    transform: translate(4vw, -5vh) scale(0.94);
+  }
+}
+
+@keyframes blobDriftB {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  40% {
+    transform: translate(-11vw, -7vh) scale(1.15);
+  }
+  70% {
+    transform: translate(-5vw, 4vh) scale(0.9);
+  }
+}
+
+@keyframes blobDriftC {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-8vw, 8vh) scale(1.2);
+  }
+}

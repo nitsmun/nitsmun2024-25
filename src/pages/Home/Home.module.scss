@@ -17,18 +17,3 @@
   width: 100%;
   font-family: "Jost", "sans-serif";
 }
-
-// Referenced by Home.jsx but never defined, so the two letters ran together
-// with no separation. Each letter carries its own padding; this only
-// separates them and lets the page background show through between.
-.letters {
-  display: flex;
-  flex-direction: column;
-  gap: 2.5rem;
-  padding: 2.5rem 0;
-
-  @media screen and (max-width: 768px) {
-    gap: 1.5rem;
-    padding: 1.5rem 0;
-  }
-}
