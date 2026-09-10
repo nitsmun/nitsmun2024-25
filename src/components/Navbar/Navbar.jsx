@@ -18,8 +18,10 @@ const Navbar = () => {
   const { pathname } = useLocation();
 
   // The CTA reflects the auth page you are on, and defaults to Sign In.
+  // The CTA offers the action you are not currently on: Sign Up while you are
+  // signing in, Sign In everywhere else.
   const authLink =
-    pathname === "/signup"
+    pathname === "/login"
       ? { to: "/signup", label: "Sign Up" }
       : { to: "/login", label: "Sign In" };
 
@@ -126,9 +128,7 @@ const Navbar = () => {
         <NavLink
           to={authLink.to}
           onClick={closeMenu}
-          className={({ isActive }) =>
-            `${styles.register} ${isActive ? styles.registerActive : ""}`
-          }
+          className={styles.register}
         >
           {authLink.label}
         </NavLink>
