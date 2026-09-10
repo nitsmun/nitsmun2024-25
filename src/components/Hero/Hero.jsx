@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import styles from "./Hero.module.scss";
+import Decor from "../Decor/Decor";
 
 const Hero = () => {
   const logoUrl =
@@ -18,15 +19,7 @@ const Hero = () => {
 
   return (
     <div className={styles.hero}>
-      {/* Purely decorative drifting shapes behind the content. */}
-      <div className={styles.decor} aria-hidden="true">
-        <span className={`${styles.shape} ${styles.shapeSquare}`}></span>
-        <span className={`${styles.shape} ${styles.shapeCircle}`}></span>
-        <span className={`${styles.shape} ${styles.shapeDiamond}`}></span>
-        <span className={`${styles.dot} ${styles.dotOne}`}></span>
-        <span className={`${styles.dot} ${styles.dotTwo}`}></span>
-        <span className={`${styles.dot} ${styles.dotThree}`}></span>
-      </div>
+      <Decor />
 
       <div className={styles.loginCont}>
         <Link to="/login">

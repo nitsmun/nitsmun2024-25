@@ -1,31 +1,77 @@
-import React from "react";
-import styles from "./Objective.module.scss"; // Corrected import statement
+import styles from "./Objective.module.scss";
+import useScrollReveal from "../../hooks/useScrollReveal";
+
+// Drawn from the club's own stated mission - the Vision section and the
+// Secretary-General's letter - rather than written from scratch.
+const objectives = [
+  {
+    id: "diplomacy",
+    icon: "fa-solid fa-handshake",
+    title: "Master the art of diplomacy",
+    text: "Simulate the United Nations and other deliberative bodies so members learn to negotiate, build consensus and represent a position with conviction.",
+  },
+  {
+    id: "thinking",
+    icon: "fa-solid fa-lightbulb",
+    title: "Think critically, research deeply",
+    text: "Foster rational thinking by asking delegates to research complex global affairs and argue a case on the evidence, not on instinct.",
+  },
+  {
+    id: "speaking",
+    icon: "fa-solid fa-microphone-lines",
+    title: "Speak with confidence",
+    text: "Hone public speaking until members can articulate their perspective clearly, and become effective advocates for change in their communities and beyond.",
+  },
+  {
+    id: "region",
+    icon: "fa-solid fa-earth-asia",
+    title: "Grow MUN culture in the North East",
+    text: "Build a vibrant MUNing culture in North Eastern India by providing platforms for dialogue, debate and collaboration across the region.",
+  },
+];
 
 const Objective = () => {
+  const [ref, revealed] = useScrollReveal();
+
   return (
-    <div className={styles.container}>
+    <div
+      ref={ref}
+      className={`${styles.container} ${revealed ? styles.revealed : ""}`}
+    >
       <div className={styles.left}>
-        <div className={styles.objhead}>OUR OBJECTIVES</div>
-        <div className={styles.objpara}>
-          <p className={styles.parag}>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Deserunt
-            quia similique facilis fugiat ut officiis, tempora quibusdam cumque
-            enim quod unde? Molestias nostrum neque inventor quos mollitia
-            commodi sunt iusto rerum similique consequatur illo explicabo!
-            Dolorum molestiae voluptatum, placeat ad sed natus, non, aspernatur
-            ipsam aliquid voluptate iure laudantium molestias. Sint expedita,
-            molestiae magni officia vero atque quo mollitia deleniti impedit ut!
-            Tempora expedita illo qui autem nostrum, recusandae alias natus
-            ratione sit aperiam, veniam non nesciunt pariatur, totam earum
-            cumque soluta ipsum! Quae obcaecati assumenda ad?
-          </p>
-        </div>
+        <h2 className={`sectionHeading ${styles.objhead}`}>Our Objectives</h2>
+        <span
+          className="sectionRule sectionRuleStart"
+          aria-hidden="true"
+        ></span>
+
+        <p className={styles.intro}>
+          NITSMUN exists to give students a platform to understand global
+          affairs, diplomacy and leadership. In practice, that comes down to
+          four things.
+        </p>
+
+        <ul className={styles.objList}>
+          {objectives.map((objective) => (
+            <li key={objective.id} className={styles.objItem}>
+              <span className={styles.objIcon} aria-hidden="true">
+                <i className={objective.icon}></i>
+              </span>
+              <div>
+                <h3 className={styles.objTitle}>{objective.title}</h3>
+                <p className={styles.objText}>{objective.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
+
       <div className={styles.right}>
         <div className={styles.objpic}>
           <img
             src="https://res.cloudinary.com/dprjiwgfo/image/upload/v1724076688/niafmjwi2w9zeub0mdqs.png"
-            alt="objectiveimage"
+            alt="NITSMUN delegates in session"
+            loading="lazy"
           />
         </div>
       </div>

@@ -6,3 +6,61 @@
 .pageShell {
   padding-top: var(--nav-h);
 }
+
+/* Reusable page background. One definition, instead of each section on a page
+   repeating the same gradient. */
+.pageBg {
+  background:
+    radial-gradient(
+      ellipse 85% 55% at 12% 0%,
+      rgba(41, 126, 196, 0.32),
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 70% 55% at 92% 22%,
+      rgba(86, 74, 196, 0.2),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 80% 45% at 70% 78%,
+      rgba(21, 124, 148, 0.18),
+      transparent 62%
+    ),
+    linear-gradient(
+      168deg,
+      #02162e 0%,
+      #0a2c52 26%,
+      #14406f 48%,
+      #0d2f56 68%,
+      #051d3a 86%,
+      #02162e 100%
+    );
+}
+
+/* Shared section heading, so every section on a page is set the same way
+   instead of each picking its own size. */
+.sectionHeading {
+  margin: 0;
+  font-family: "Jost", sans-serif;
+  font-size: clamp(1.75rem, 4.5vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.sectionRule {
+  display: block;
+  width: 3.5rem;
+  height: 3px;
+  margin: 0.9rem auto 2rem;
+  border-radius: 3px;
+  background-color: #297ec4;
+}
+
+/* Left-aligned variant, for sections that are not centred. */
+.sectionRuleStart {
+  margin-left: 0;
+  margin-right: auto;
+}

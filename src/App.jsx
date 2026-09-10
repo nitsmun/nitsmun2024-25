@@ -50,7 +50,14 @@ function App() {
               <Route path="/events/mockmun" element={<Mockmun />} />
               <Route path="/events/annual" element={<Annual />} />
               <Route path="/contact" element={<Contact />} />
-              <Route path="/faqs" element={<Faqs />} />
+              <Route
+                path="/faqs"
+                element={
+                  <div className="pageBg">
+                    <Faqs />
+                  </div>
+                }
+              />
               <Route path="/about" element={<About />} />
               <Route path="/error" element={<Error />} />
               <Route path="/achievement" element={<Achievement />} />
