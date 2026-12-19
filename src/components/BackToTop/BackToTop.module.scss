@@ -1,0 +1,46 @@
+.button {
+  position: fixed;
+  right: 1.75rem;
+  bottom: 1.75rem;
+  z-index: 900;
+  width: 3rem;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(41, 126, 196, 0.55);
+  border-radius: 50%;
+  background-color: rgba(2, 22, 46, 0.85);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+
+  // Hidden until you scroll, without leaving it in the tab order.
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 12px;
+  transition:
+    opacity 0.25s ease,
+    translate 0.25s ease,
+    visibility 0.25s ease,
+    background-color 0.2s ease;
+
+  &.visible {
+    opacity: 1;
+    visibility: visible;
+    translate: 0 0;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--blue);
+  }
+
+  @media screen and (max-width: 560px) {
+    right: 1rem;
+    bottom: 1rem;
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+}

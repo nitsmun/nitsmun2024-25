@@ -1,0 +1,138 @@
+.loader {
+  min-height: 60vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 4rem 1rem;
+  color: var(--text);
+  font-family: "Jost", "sans-serif";
+  text-align: center;
+}
+
+.emblem {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid transparent;
+}
+
+.ringOuter {
+  inset: 0;
+  border-top-color: var(--blue);
+  border-right-color: var(--blue);
+  animation: spin 1.4s linear infinite;
+}
+
+.ringInner {
+  inset: 14px;
+  border-bottom-color: rgba(255, 255, 255, 0.5);
+  border-left-color: rgba(255, 255, 255, 0.5);
+  animation: spin 2.1s linear infinite reverse;
+}
+
+.globe {
+  width: 48px;
+  height: 48px;
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  animation: breathe 2.6s ease-in-out infinite;
+}
+
+.wordmark {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.4em;
+  // nudge back the trailing letter-space so the word stays optically centred
+  text-indent: 0.4em;
+}
+
+.label {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 300;
+  opacity: 0.72;
+}
+
+.dots {
+  display: inline-flex;
+  gap: 0.2rem;
+  margin-left: 0.35rem;
+
+  span {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: blink 1.4s ease-in-out infinite;
+
+    &:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+// Static, intentional-looking fallback when motion is reduced.
+@media (prefers-reduced-motion: reduce) {
+  .ringOuter {
+    border-color: var(--blue);
+    opacity: 0.75;
+  }
+
+  .ringInner {
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+
+  .globe {
+    opacity: 1;
+  }
+
+  .dots span {
+    opacity: 0.7;
+  }
+}

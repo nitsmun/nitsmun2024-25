@@ -4,7 +4,7 @@ import { Firstone } from "./data";
 import Committee from "./committee";
 // import ExecutiveBoard from "./ExecutiveBoard";
 import { Swiper, SwiperSlide } from "swiper/react";
-import "swiper/swiper-bundle.css";
+import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { Link } from "react-router-dom";

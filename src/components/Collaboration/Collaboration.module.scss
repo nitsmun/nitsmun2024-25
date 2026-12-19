@@ -92,3 +92,17 @@
     }
   }
 }
+
+/* Revealed on scroll by useScrollReveal. */
+.container {
+  opacity: 0;
+  translate: 0 24px;
+  transition:
+    opacity 0.65s ease,
+    translate 0.65s ease;
+
+  &.revealed {
+    opacity: 1;
+    translate: 0 0;
+  }
+}

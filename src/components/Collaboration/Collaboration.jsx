@@ -1,9 +1,15 @@
 import React from "react";
 import styles from "./Collaboration.module.scss";
+import useScrollReveal from "../../hooks/useScrollReveal";
 
 function Collaboration() {
+  const [ref, revealed] = useScrollReveal();
+
   return (
-    <div className={styles.container}>
+    <div
+      ref={ref}
+      className={`${styles.container} ${revealed ? styles.revealed : ""}`}
+    >
       <div className={styles.header}>
         <h1 className={styles.collaboration}>Collaboration</h1>
       </div>

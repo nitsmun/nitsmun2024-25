@@ -1,7 +1,8 @@
 .hero {
   width: 100%;
   min-height: 100vh;
-  background: linear-gradient(rgba(25, 24, 28, 0.7), rgba(0, 0, 0, 0.4)),
+  background:
+    linear-gradient(rgba(25, 24, 28, 0.7), rgba(0, 0, 0, 0.4)),
     url("https://res.cloudinary.com/dybbffhed/image/upload/v1720260150/mqaybcmes92eflfixxcm.jpg");
   background-size: cover;
   background-position: center;
@@ -14,33 +15,52 @@
 
   .loginCont {
     position: absolute;
-    top: 6rem;
+    top: 1.5rem;
     right: 5%;
     display: flex;
-    gap: 1.5rem;
+    gap: 1rem;
     z-index: 50;
 
+    // Matches the navbar CTA: --blue outline for the secondary action,
+    // filled for the primary one.
     button {
-      background: transparent;
-      border: 2px solid #795f33;
-      padding: 0.6rem 1.8rem;
-      color: white;
+      padding: 0.6rem 1.5rem;
+      border: 1px solid var(--blue);
+      border-radius: 6px;
+      background-color: transparent;
+      color: #ffffff;
+      font-family: "Jost", "sans-serif";
+      font-size: 0.9rem;
       font-weight: 600;
-      border-radius: 50px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       cursor: pointer;
-      transition: all 0.3s ease;
-      &:hover {
-        background: #795f33;
-        color: black;
+      transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+
+      &:hover,
+      &:focus-visible {
+        background-color: var(--blue);
+        color: #ffffff;
       }
     }
 
     .register {
-      background: #795f33;
-      color: black;
-      &:hover {
-        background: transparent;
-        color: white;
+      background-color: var(--blue);
+
+      &:hover,
+      &:focus-visible {
+        background-color: transparent;
+      }
+    }
+
+    @media screen and (max-width: 560px) {
+      gap: 0.6rem;
+
+      button {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
       }
     }
   }
@@ -128,5 +148,304 @@
         line-height: 1.1;
       }
     }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Decoration: drifting shapes, the glow rings behind the logo, entrance
+   animation and the scroll cue. All non-interactive and animation-only, so
+   the reduced-motion rule in index.css disables it without hiding content.
+   --------------------------------------------------------------------------- */
+
+/* Glow rings behind the logo */
+
+.glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 26rem;
+  height: 26rem;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(41, 126, 196, 0.35) 0%,
+    rgba(41, 126, 196, 0) 68%
+  );
+  animation: breathe 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  border: 1px solid rgba(41, 126, 196, 0.4);
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.ringInner {
+  width: 21rem;
+  height: 21rem;
+  border-style: dashed;
+  animation: spin 34s linear infinite;
+}
+
+.ringOuter {
+  width: 25rem;
+  height: 25rem;
+  border-color: rgba(255, 255, 255, 0.14);
+  animation: spin 52s linear infinite reverse;
+}
+
+@media screen and (min-width: 800px) {
+  .glow {
+    width: 34rem;
+    height: 34rem;
+  }
+  .ringInner {
+    width: 29rem;
+    height: 29rem;
+  }
+  .ringOuter {
+    width: 33rem;
+    height: 33rem;
+  }
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    scale: 1;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.06;
+  }
+}
+
+/* Entrance */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    translate: 0 26px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.hero {
+  .logoHolder,
+  .borderCont,
+  .textarea,
+  .loginCont {
+    animation: fadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .loginCont {
+    animation-delay: 0.05s;
+  }
+
+  .logoHolder {
+    position: relative;
+    animation-delay: 0.15s;
+  }
+
+  .borderCont {
+    animation-delay: 0.3s;
+  }
+
+  .textarea {
+    animation-delay: 0.42s;
+  }
+
+  .logoimage,
+  .heading,
+  .bodyPara {
+    position: relative;
+    z-index: 1;
+  }
+
+  .logoitems {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* Scroll cue */
+
+.scrollCue {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  translate: -50% 0;
+  padding: 0.5rem;
+  border: none;
+  background: none;
+  cursor: pointer;
+  z-index: 2;
+  animation: fadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both;
+
+  @media screen and (max-width: 800px) {
+    display: none;
+  }
+}
+
+.mouse {
+  display: block;
+  width: 26px;
+  height: 42px;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  border-radius: 14px;
+  position: relative;
+  transition: border-color 0.2s ease;
+
+  .scrollCue:hover &,
+  .scrollCue:focus-visible & {
+    border-color: var(--blue);
+  }
+}
+
+.wheel {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  translate: -50% 0;
+  width: 4px;
+  height: 8px;
+  border-radius: 2px;
+  background-color: #ffffff;
+  animation: wheelDrop 1.8s ease-in-out infinite;
+}
+
+@keyframes wheelDrop {
+  0% {
+    opacity: 0;
+    translate: -50% -4px;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: -50% 14px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Drifting blobs behind the hero. Large, heavily blurred radial gradients on
+   slow, offset paths, so the background moves without ever resolving into a
+   shape you can name.
+   --------------------------------------------------------------------------- */
+
+.blobs {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.9;
+  // The hero sits on a dark photo, so plain alpha barely registers. screen
+  // adds light instead, which is what makes the drift actually visible.
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+.blobOne {
+  top: -12%;
+  left: -8%;
+  width: 46vw;
+  height: 46vw;
+  min-width: 22rem;
+  min-height: 22rem;
+  background: radial-gradient(
+    circle,
+    rgba(41, 126, 196, 0.95),
+    rgba(41, 126, 196, 0) 70%
+  );
+  animation: blobDriftA 26s ease-in-out infinite;
+}
+
+.blobTwo {
+  bottom: -18%;
+  right: -10%;
+  width: 52vw;
+  height: 52vw;
+  min-width: 24rem;
+  min-height: 24rem;
+  background: radial-gradient(
+    circle,
+    rgba(86, 74, 196, 0.85),
+    rgba(86, 74, 196, 0) 70%
+  );
+  animation: blobDriftB 34s ease-in-out infinite;
+}
+
+.blobThree {
+  top: 32%;
+  left: 42%;
+  width: 34vw;
+  height: 34vw;
+  min-width: 18rem;
+  min-height: 18rem;
+  background: radial-gradient(
+    circle,
+    rgba(21, 124, 148, 0.8),
+    rgba(21, 124, 148, 0) 70%
+  );
+  animation: blobDriftC 30s ease-in-out infinite;
+}
+
+@keyframes blobDriftA {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(9vw, 6vh) scale(1.12);
+  }
+  66% {
+    transform: translate(4vw, -5vh) scale(0.94);
+  }
+}
+
+@keyframes blobDriftB {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  40% {
+    transform: translate(-11vw, -7vh) scale(1.15);
+  }
+  70% {
+    transform: translate(-5vw, 4vh) scale(0.9);
+  }
+}
+
+@keyframes blobDriftC {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-8vw, 8vh) scale(1.2);
   }
 }

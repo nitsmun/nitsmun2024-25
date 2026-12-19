@@ -12,13 +12,8 @@ const Home = () => {
   }, []);
   return (
     <div className={styles.parent}>
-      <components.Navbar />
-      Home
       <Hero />
-      <div className={styles.letters}>
-        <components.FacultyAdv />
-        <components.SecGen />
-      </div>
+      <components.Letters />
       <What />
       <Collaboration />
       <components.Achievements />

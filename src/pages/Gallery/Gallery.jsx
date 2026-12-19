@@ -1,11 +1,10 @@
 import React from "react";
 import styles from "./Gallery.module.scss";
 import { Swiper, SwiperSlide } from "swiper/react";
-// import 'swiper/css'; // Core Swiper styles (required)
+import "swiper/css"; // Core Swiper styles (required)
 import "swiper/css/pagination";
 import "swiper/css/navigation";
-// No need for swiper/css/effect-coverflow import
-import { Pagination, Navigation, EffectCoverflow } from "swiper/modules";
+import { Pagination, Navigation } from "swiper/modules";
 import { useEffect } from "react";
 import { GalleryData } from "./GalleryData";
 
@@ -20,43 +19,24 @@ const Gallery = () => {
 
       <div className={styles.photo_container}>
         <Swiper
-          spaceBetween={30}
-          slidesPerView={3}
-          navigation={true}
+          spaceBetween={24}
+          slidesPerView={1}
+          navigation
           pagination={{ clickable: true }}
-          modules={[Pagination, Navigation, EffectCoverflow]}
+          modules={[Pagination, Navigation]}
           breakpoints={{
-            0: {
-              slidesPerView: 1,
-              effect: "slide",
-            },
-            // 200: {
-            //   slidesPerView: 2,
-            //   effect: 'slide',
-            // },
-
-            500: {
-              slidesPerView: 2,
-              effect: "coverflow",
-              coverflowEffect: {
-                rotate: 50, // Adjust the rotation
-                stretch: 100, // Adjust the space between the slides
-                depth: 200, // Adjust the 3D depth of the slides
-                modifier: 1,
-                slideShadows: true,
-              },
-            },
-
-            600: {
-              slidesPerView: 3,
-              effect: "slide",
-            },
+            560: { slidesPerView: 2 },
+            900: { slidesPerView: 3 },
           }}
         >
           {GalleryData.map((item, index) => (
-            <SwiperSlide key={index}>
+            <SwiperSlide key={item.imgName}>
               <div className={styles.imagebox_container}>
-                <img src={item.imgName} alt="Gallery photo" />
+                <img
+                  src={item.imgName}
+                  alt={`NITSMUN gallery photo ${index + 1}`}
+                  loading="lazy"
+                />
               </div>
             </SwiperSlide>
           ))}

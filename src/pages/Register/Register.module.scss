@@ -31,7 +31,8 @@ $border-color_2: rgb(37, 99, 235);
   width: 100vw;
   overflow-x: hidden;
   color: $color_1;
-  background-image: linear-gradient(
+  background-image:
+    linear-gradient(
       to top,
       rgba(41, 126, 196, 0.6),
       rgba(39, 79, 112, 0.5),
